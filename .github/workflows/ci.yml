@@ -72,6 +72,7 @@ jobs:
             cat "${RUNNER_TEMP}/baml-generate.log"
             exit 1
           fi
+          git diff --exit-code -- baml_sdk/Cargo.toml
 
       - name: Check Rust formatting
         run: cargo fmt -- --check
