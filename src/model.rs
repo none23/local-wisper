@@ -65,6 +65,10 @@ impl ModelHost {
             }
             baml_sdk::ModelVariant::Int8 => ("INT8", "CPU", ExecutionConfig::new()),
         };
+        let environment = ort::init()
+            .build()
+            .context("failed to initialize ONNX Runtime")?;
+        let config = config.with_environment(environment);
         let started = Instant::now();
         let inner = ParakeetUnified::from_pretrained(Path::new(&model_dir), Some(config))
             .with_context(|| {
