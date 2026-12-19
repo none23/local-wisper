@@ -51,7 +51,7 @@ checksum = "23be00f6ba7889389a2a3882d27e0ee844568a583d1a5dcfa4a50b4c14697520"
 dependencies = [
  "hex",
  "indexmap",
- "libloading",
+ "libloading 0.8.9",
  "num-bigint",
  "prost",
  "serde_json",
@@ -573,6 +573,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "libloading"
+version = "0.9.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a1832accd5a4ca2795ace4d05d15c4039be15b62d3b950eff99746a990e3cc10"
+dependencies = [
+ "cfg-if",
+ "windows-link",
+]
+
+[[package]]
 name = "libsqlite3-sys"
 version = "0.38.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -597,7 +607,7 @@ dependencies = [
  "baml_sdk",
  "fs2",
  "libc",
- "libloading",
+ "libloading 0.9.1",
  "ort",
  "parakeet-rs",
  "rusqlite",
